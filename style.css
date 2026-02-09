@@ -1,0 +1,732 @@
+/* Reset and Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+}
+
+/* Navigation */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+    color: #6b5b95;
+    text-decoration: none;
+    margin: 0 1rem;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #f8f0ff;
+    color: #8b5fbf;
+    transform: translateY(-2px);
+}
+
+/* Landing Page */
+.landing-page {
+    background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #e8eaf6 100%);
+    text-align: center;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="rgba(255,255,255,0.1)"/><stop offset="100%" stop-color="rgba(255,255,255,0)"/></radialGradient></defs><circle cx="200" cy="300" r="10" fill="url(%23a)"/><circle cx="800" cy="200" r="15" fill="url(%23a)"/><circle cx="400" cy="700" r="12" fill="url(%23a)"/><circle cx="700" cy="600" r="8" fill="url(%23a)"/><circle cx="100" cy="800" r="10" fill="url(%23a)"/></svg>');
+    animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(20px); }
+}
+
+.content {
+    position: relative;
+    z-index: 1;
+}
+
+.landing-page h1 {
+    font-size: 4rem;
+    color: #8b5fbf;
+    margin-bottom: 1.5rem;
+    font-weight: normal;
+}
+
+.romantic-line {
+    font-size: 1.5rem;
+    color: #6b5b95;
+    margin-bottom: 3rem;
+    max-width: 600px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: #8b5fbf;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(139, 95, 191, 0.3);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(139, 95, 191, 0.4);
+    background: #7b4cb2;
+}
+
+/* Fade-in Animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+}
+
+.fade-in-delay {
+    opacity: 0;
+    animation: fadeIn 2s ease 1s forwards;
+}
+
+.fade-in-delay-2 {
+    opacity: 0;
+    animation: fadeIn 2s ease 2s forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Memories Page */
+.memories-page {
+    background: #faf3f3;
+}
+
+.page-title {
+    font-size: 2.5rem;
+    color: #8b5fbf;
+    margin-bottom: 3rem;
+    font-weight: normal;
+    text-align: center;
+}
+
+.memories-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.memory-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(50px);
+}
+
+.memory-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.memory-card h3 {
+    color: #8b5fbf;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: normal;
+}
+
+.memory-text {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+.emotional-line {
+    color: #8b5fbf;
+    font-style: italic;
+}
+
+/* Fade-in on Scroll Animation */
+.fade-in-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.6s ease;
+}
+
+.fade-in-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Why You Matter Page */
+.why-matter-page {
+    background: linear-gradient(180deg, #f8f0ff 0%, #e8eaf6 100%);
+}
+
+.text-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.reveal-text {
+    font-size: 1.3rem;
+    color: #6b5b95;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease;
+}
+
+.reveal-text.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.music-toggle {
+    position: absolute;
+    top: 100px;
+    right: 2rem;
+}
+
+.music-btn {
+    background: rgba(139, 95, 191, 0.1);
+    border: 2px solid #8b5fbf;
+    color: #8b5fbf;
+    padding: 0.8rem 1.5rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.music-btn:hover {
+    background: #8b5fbf;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Hard Times Page */
+.hard-times-page {
+    background: linear-gradient(135deg, #e8eaf6 0%, #f3e5f5 100%);
+}
+
+.hard-times-content {
+    max-width: 700px;
+    text-align: center;
+}
+
+.gentle-animation {
+    font-size: 1.3rem;
+    color: #6b5b95;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.8s ease;
+}
+
+.gentle-animation.animated {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.gentle-animation.highlight {
+    color: #8b5fbf;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Promises Page */
+.promises-page {
+    background: #faf3f3;
+    overflow: hidden;
+}
+
+#particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #8b5fbf;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: floatParticle 6s ease-in-out infinite;
+}
+
+@keyframes floatParticle {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-100px) rotate(180deg);
+        opacity: 0.8;
+    }
+}
+
+.promises-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.promise-item {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.6s ease;
+}
+
+.promise-item.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.promise-text {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 50px;
+    text-align: center;
+    color: #6b5b95;
+    font-size: 1.2rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.promise-text:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    color: #8b5fbf;
+}
+
+/* Final Page */
+.final-page {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8f0ff 50%, #e8eaf6 100%);
+    text-align: center;
+}
+
+.heartbeat-container {
+    margin-bottom: 2rem;
+}
+
+.heartbeat {
+    width: 100px;
+    height: 100px;
+    background: #e91e63;
+    position: relative;
+    transform: rotate(-45deg);
+    animation: heartbeat 1.5s ease-in-out infinite;
+    margin: 0 auto;
+}
+
+.heartbeat:before,
+.heartbeat:after {
+    content: '';
+    width: 100px;
+    height: 100px;
+    background: #e91e63;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.heartbeat:before {
+    top: -50px;
+    left: 0;
+}
+
+.heartbeat:after {
+    top: 0;
+    left: 50px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: rotate(-45deg) scale(1);
+        opacity: 0.8;
+    }
+    14% {
+        transform: rotate(-45deg) scale(1.1);
+        opacity: 1;
+    }
+    28% {
+        transform: rotate(-45deg) scale(1);
+        opacity: 0.8;
+    }
+    42% {
+        transform: rotate(-45deg) scale(1.1);
+        opacity: 1;
+    }
+    70% {
+        transform: rotate(-45deg) scale(1);
+        opacity: 0.8;
+    }
+}
+
+.final-title {
+    font-size: 3rem;
+    color: #8b5fbf;
+    margin-bottom: 2rem;
+    font-weight: normal;
+}
+
+.final-message {
+    max-width: 700px;
+    margin-bottom: 3rem;
+}
+
+.final-message p {
+    font-size: 1.3rem;
+    color: #6b5b95;
+    margin-bottom: 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+
+.final-message p.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.final-line {
+    font-size: 1.5rem;
+    color: #e91e63;
+    font-weight: bold;
+    opacity: 0;
+    animation: fadeIn 2s ease 3s forwards;
+}
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+/* Container dark mode */
+body.dark-mode .container {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+/* Navigation dark mode */
+body.dark-mode .nav {
+    background: rgba(26, 26, 46, 0.95);
+}
+
+body.dark-mode .nav-link {
+    color: #b39ddb;
+}
+
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link.active {
+    background: #2d2d50;
+    color: #e1bee7;
+}
+
+/* Landing page dark mode */
+body.dark-mode .landing-page {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+body.dark-mode .landing-page h1 {
+    color: #b39ddb;
+}
+
+body.dark-mode .romantic-line {
+    color: #e1bee7;
+}
+
+body.dark-mode .btn {
+    background: #673ab7;
+    box-shadow: 0 4px 15px rgba(103, 58, 183, 0.4);
+}
+
+body.dark-mode .btn:hover {
+    background: #5e35b1;
+    box-shadow: 0 6px 20px rgba(103, 58, 183, 0.5);
+}
+
+/* Memories page dark mode */
+body.dark-mode .memories-page {
+    background: #1a1a2e;
+}
+
+body.dark-mode .page-title {
+    color: #b39ddb;
+}
+
+body.dark-mode .memory-card {
+    background: #2d2d50;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .memory-card h3 {
+    color: #b39ddb;
+}
+
+body.dark-mode .memory-text {
+    color: #b0bec5;
+}
+
+body.dark-mode .emotional-line {
+    color: #b39ddb;
+}
+
+/* Why You Matter page dark mode */
+body.dark-mode .why-matter-page {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+}
+
+body.dark-mode .reveal-text {
+    color: #e1bee7;
+}
+
+body.dark-mode .music-btn {
+    background: rgba(103, 58, 183, 0.2);
+    border: 2px solid #673ab7;
+    color: #b39ddb;
+}
+
+body.dark-mode .music-btn:hover {
+    background: #673ab7;
+    color: white;
+}
+
+/* Hard Times page dark mode */
+body.dark-mode .hard-times-page {
+    background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+}
+
+body.dark-mode .gentle-animation {
+    color: #e1bee7;
+}
+
+body.dark-mode .gentle-animation.highlight {
+    color: #b39ddb;
+}
+
+/* Promises page dark mode */
+body.dark-mode .promises-page {
+    background: #1a1a2e;
+}
+
+body.dark-mode .particle {
+    background: #b39ddb;
+}
+
+body.dark-mode .promise-text {
+    background: #2d2d50;
+    color: #e1bee7;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .promise-text:hover {
+    color: #b39ddb;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Final page dark mode */
+body.dark-mode .final-page {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+body.dark-mode .final-title {
+    color: #b39ddb;
+}
+
+body.dark-mode .final-message p {
+    color: #e1bee7;
+}
+
+body.dark-mode .final-line {
+    color: #f06292;
+}
+
+/* Dark Mode Toggle Button */
+.dark-mode-toggle {
+
+    top: 80px;
+    right: 2rem;
+    background: rgba(139, 95, 191, 0.1);
+    border: 2px solid #8b5fbf;
+    color: #8b5fbf;
+    padding: 0.8rem;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    z-index: 1001;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.dark-mode .dark-mode-toggle {
+    background: rgba(103, 58, 183, 0.2);
+    border: 2px solid #673ab7;
+    color: #b39ddb;
+}
+
+.dark-mode-toggle:hover {
+    background: #8b5fbf;
+    color: white;
+    transform: scale(1.1);
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+    background: #673ab7;
+    color: white;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .nav {
+        padding: 0.5rem 0;
+    }
+    
+    .nav-link {
+        margin: 0 0.5rem;
+        font-size: 0.9rem;
+        padding: 0.3rem 0.8rem;
+    }
+    
+    .landing-page h1 {
+        font-size: 2.5rem;
+    }
+    
+    .romantic-line {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+    
+    .page-title {
+        font-size: 2rem;
+    }
+    
+    .memories-container {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .memory-card {
+        padding: 1.5rem;
+    }
+    
+    .text-container {
+        padding: 0 1rem;
+    }
+    
+    .reveal-text,
+    .gentle-animation,
+    .final-message p {
+        font-size: 1.1rem;
+    }
+    
+    .music-toggle {
+        top: 80px;
+        right: 1rem;
+    }
+    
+    .music-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .final-title {
+        font-size: 2rem;
+    }
+    
+    .final-line {
+        font-size: 1.2rem;
+        padding: 0 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .landing-page h1 {
+        font-size: 2rem;
+    }
+    
+    .romantic-line {
+        font-size: 1rem;
+    }
+    
+    .btn {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+    }
+    
+    .page-title {
+        font-size: 1.8rem;
+    }
+    
+    .memory-card {
+        padding: 1.2rem;
+    }
+    
+    .memory-card h3 {
+        font-size: 1.3rem;
+    }
+}
